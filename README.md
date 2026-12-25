@@ -49,10 +49,6 @@ Here's the step-by-step walkthrough:
 
 4. **Read and edit PDFs**
 
-<p align="center">
-  <img width="600" src="https://www.onlyoffice.com/images/templates/office-for-telegram/documents/en/screen3.png" alt="ONLYOFFICE Telegram bot editing interface">
-</p>
-
 5. **Get the final file back**
    When you finish editing and close the editor, the bot automatically sends the updated file back into the Telegram chat.
 
@@ -90,11 +86,13 @@ Use the direct commands — the bot will generate the file for you automatically
 - `/spreadsheet` — creates a new spreadsheet
 - `/presentation` — creates a new presentation
 
-Filename behavior: you do not type in a name. The bot names files using this pattern:
+Filename behavior: you do not type in a name. The bot names files using the file type, date, and time, for example:
 
-```bash
-New [format] YYYY-MM-DD HH:MM UTC
 ```
+New document 2026-01-02_03-04 PM UTC
+```
+
+Depending on the bot language, the time is shown in the 12-hour format with AM/PM (for example, in English) or in the 24-hour format.
 
 This keeps names unique and avoids collision/confusion in busy chats.
 
@@ -112,10 +110,11 @@ The bot's capabilities in a group depend heavily on whether it has admin privile
 **With admin rights**
 
 - The bot sees all messages in the group (subject to Telegram's policy/permissions).
-- You can forward files without replying directly, and the bot will process them.
+- The bot can open a file sent by any group member if you mention the bot in the file caption or reply to the file with the `/open` command.
+- Files sent without mentioning the bot are ignored.
 - Admin rights reduce friction — but only grant them to trusted bots/instances.
 
-**Tip**: If you want group-wide, seamless behavior (everyone uploading/forwarding files and the bot picking them up), give the bot admin access. If that's not possible, instruct users to reply-to-bot for file actions.
+**Tip**: If you want to open files that are already posted in the group, give the bot admin access. If that's not possible, use the `/open` command first and then send the file in reply to the bot.
 
 ### ♻️ Regenerating an editor link (in a group)
 
@@ -129,9 +128,19 @@ If an edit link has expired or you need a fresh link for a file posted in the ch
 
 The bot will not automatically respond to files simply posted into the chat. To open a file in a group:
 
-- Use the `/open` command and reply to the bot with the file in your response message.
+**Without admin rights**
 
-- If the bot has admin access, you can simply forward the file and then use `/open` — otherwise, always reply directly so the bot can see which file you mean.
+1. Send the `/open` command. The bot replies with "Send file".
+2. Reply to this message with your file.
+
+Replying to a file with `/open` does not work in this case.
+
+**With admin rights**, you can also use one of these options:
+
+- Send the file with `@ONLYOFFICE_bot` in the caption.
+- Reply to a file in the chat with the `/open` command.
+
+> **Note** Select `/open` from the bot's command menu or type it as `/open@ONLYOFFICE_bot`. In groups, the bot only responds to commands that include its name.
 
 **Important**: If multiple files are sent together, the bot will only generate an editor link for the **first file** in that message (same behavior as one-on-one chats).
 
@@ -157,10 +166,6 @@ A few small but important details:
 
 Want to convert your files between formats (say `.docx` → `.pdf`)? The bot's got you covered.
 
-<p align="center">
-<img width="600" src="https://www.onlyoffice.com/images/templates/office-for-telegram/documents/en/screen4@2x.png" alt="ONLYOFFICE Telegram bot editing interface">
-</p>
-
 1. Type `/start` or tap **Convert**.
 2. Upload your file.
 3. Pick the output format from the options list.
@@ -180,13 +185,13 @@ The bot supports an extensive range of formats for editing, viewing, and convers
 - **WORD:** DOC, DOT, EPUB, FB2, FODT, HTM, HTML, MHT, MHTML, ODT, OTT, RTF, STW, SXW, TXT, WPS, WPT, XML
 - **CELL:** CSV, ET, ETT, FODS, ODS, OTS, SXC, XLS, XLSB, XLT
 - **SLIDE:** DPS, DPT, FODP, ODP, OTP, POT, PPS, PPT, SXI
-- **PDF:** DJVU, DOCXF, OFORM, OXPS, XPS
+- **PDF:** DJVU, OXPS, XPS
 
 ### 🔄 Conversion formats
 - **WORD**: DOC, DOCM, DOCX, DOT, DOTM, DOTX, EPUB, FB2, FODT, HTM, HTML, MHT, MHTML, ODT, OTT, RTF, STW, SXW, TXT, WPS, WPT, XML
 - **CELL**: CSV, ET, ETT, FODS, ODS, OTS, SXC, XLS, XLSB, XLSM, XLSX, XLT, XLTM, XLTX
 - **SLIDE**: DPS, DPT, FODP, ODP, OTP, POT, POTM, POTX, PPS, PPSM, PPSX, PPT, PPTM, PPTX, SXI
-- **PDF**: DJVU, DOCXF, OFORM, OXPS, PDF, XPS
+- **PDF**: DJVU, OXPS, PDF, XPS
 
 ## 🔒 Privacy and security — how it actually works
 
